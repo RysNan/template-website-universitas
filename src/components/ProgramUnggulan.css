@@ -1,0 +1,183 @@
+/* ================================
+   Program Unggulan Section Styles
+   ================================ */
+
+.program-section {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+/* Grid Layout */
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* Card */
+.program-card {
+    padding: 2rem;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.program-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-normal);
+}
+
+.program-card:hover {
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.program-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Icon */
+.program-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(37, 99, 235, 0.05));
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.5rem;
+    transition: all var(--transition-normal);
+}
+
+.program-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--primary-blue);
+    transition: all var(--transition-normal);
+}
+
+.program-card:hover .program-icon {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+}
+
+.program-card:hover .program-icon svg {
+    stroke: var(--white);
+}
+
+/* Content */
+.program-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 0.75rem;
+}
+
+.program-description {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+}
+
+/* Features */
+.program-features {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.feature-item svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--primary-blue);
+}
+
+.program-card:hover .feature-item {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-blue);
+}
+
+/* Link */
+.program-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+    transition: all var(--transition-fast);
+}
+
+.program-link svg {
+    transition: transform var(--transition-fast);
+}
+
+.program-link:hover {
+    color: var(--primary-dark);
+}
+
+.program-link:hover svg {
+    transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .program-section {
+        padding: 3rem 0;
+    }
+
+    .program-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .program-card {
+        padding: 1.5rem;
+    }
+
+    .program-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .program-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .program-features {
+        gap: 0.4rem;
+    }
+
+    .feature-item {
+        padding: 0.25rem 0.6rem;
+        font-size: 0.75rem;
+    }
+}
